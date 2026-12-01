@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Favicon-Fix</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="title-row">
+        <img src="icons/icon48.png" alt="Favicon-Fix" class="logo" />
+        <h1>Favicon-Fix</h1>
+      </div>
+      <p class="subtitle">URL前方一致でブックマークのFaviconを自動維持</p>
+    </header>
+
+    <section class="card">
+      <h2>新規ルール追加</h2>
+      <div class="form-group">
+        <label for="prefixInput">URL プレフィックス（前方一致）</label>
+        <div class="input-row">
+          <input
+            type="url"
+            id="prefixInput"
+            placeholder="https://example.com/app/"
+            autocomplete="off"
+          />
+          <button type="button" id="useCurrentTabBtn" class="btn btn-secondary" title="現在のタブのURLを入力">
+            現在のタブ
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="iconFileInput">カスタムアイコン画像（PNG / ICO / SVG）</label>
+        <div class="file-row">
+          <input type="file" id="iconFileInput" accept="image/png,image/x-icon,image/svg+xml,image/jpeg,image/webp" />
+          <img id="iconPreview" class="icon-preview hidden" alt="プレビュー" />
+        </div>
+      </div>
+
+      <button type="button" id="addRuleBtn" class="btn btn-primary btn-full">
+        ルールを追加
+      </button>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>登録済みルール (<span id="ruleCount">0</span>)</h2>
+        <button type="button" id="applyAllBtn" class="btn btn-accent">
+          今すぐ適用
+        </button>
+      </div>
+      <div id="statusMessage" class="status-message hidden"></div>
+      <ul id="ruleList" class="rule-list"></ul>
+      <p id="emptyState" class="empty-state">ルールがまだ登録されていません。</p>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
