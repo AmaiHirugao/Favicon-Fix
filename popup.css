@@ -89,7 +89,8 @@ label {
   gap: 6px;
 }
 
-input[type="url"] {
+input[type="url"],
+input[type="text"] {
   flex: 1;
   padding: 6px 8px;
   border: 1px solid #d1d5db;
@@ -98,9 +99,59 @@ input[type="url"] {
   outline: none;
 }
 
-input[type="url"]:focus {
+input[type="url"]:focus,
+input[type="text"]:focus {
   border-color: #2563eb;
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.suggest-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.chip {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  border: 1px solid #d1d5db;
+  background-color: #f9fafb;
+  color: #374151;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background-color: #e5e7eb;
+}
+
+.chip.active {
+  background-color: #dbeafe;
+  border-color: #2563eb;
+  color: #1e40af;
+  font-weight: 600;
+}
+
+.match-preview {
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 11px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.rule-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background-color: #e0e7ff;
+  color: #3730a3;
+  flex-shrink: 0;
 }
 
 .file-row {

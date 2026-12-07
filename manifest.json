@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Favicon-Fix",
+  "name": "Favicon Fix",
   "version": "1.0.0",
   "description": "URLの前方一致（プレフィックス）ルールでブックマークのFaviconを自動追従・維持するChrome拡張機能",
   "icons": {
@@ -32,7 +32,7 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["content.js"],
+      "js": ["matcher.js", "content.js"],
       "run_at": "document_start",
       "all_frames": false
     }

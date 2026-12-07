@@ -5,6 +5,8 @@
  * - バックグラウンドでの無音Faviconキャッシュ更新
  */
 
+importScripts('matcher.js');
+
 const ALARM_NAME = 'favicon-fix-periodic-check';
 const CHECK_INTERVAL_MINUTES = 5;
 
@@ -45,25 +47,13 @@ async function getRules() {
 }
 
 /**
- * URLに最も長く前方一致する有効なルールを返します。
+ * URLに最も優先度高く一致する有効なルールを返します。
  * @param {Array} rules
  * @param {string} url
  * @returns {object|null}
  */
 function findMatchingRule(rules, url) {
-  if (!url) return null;
-  let best = null;
-  for (const rule of rules) {
-    if (!rule || rule.enabled === false || !rule.prefix || !rule.iconDataUrl) {
-      continue;
-    }
-    if (url.startsWith(rule.prefix)) {
-      if (!best || rule.prefix.length > best.prefix.length) {
-        best = rule;
-      }
-    }
-  }
-  return best;
+  return FaviconMatcher.findMatchingRule(rules, url);
 }
 
 /**
@@ -294,6 +284,29 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message?.type === 'GET_MATCHED_COUNT') {
     getMatchedBookmarks()
       .then((matched) => sendResponse({ ok: true, count: matched.length }))
+      .catch((err) => sendResponse({ ok: false, error: String(err) }));
+    return true;
+  }
+
+  if (message?.type === 'PREVIEW_MATCH') {
+    const tempRule = {
+      matchType: message.matchType || 'path',
+      pattern: message.pattern || '',
+      iconDataUrl: 'dummy',
+      enabled: true
+    };
+    chrome.bookmarks.getTree()
+      .then((tree) => {
+        const bookmarks = flattenBookmarks(tree);
+        const hits = bookmarks.filter((bm) =>
+          Boolean(FaviconMatcher.findMatchingRule([tempRule], bm.url))
+        );
+        sendResponse({
+          ok: true,
+          count: hits.length,
+          samples: hits.slice(0, 5).map((bm) => bm.title || bm.url)
+        });
+      })
       .catch((err) => sendResponse({ ok: false, error: String(err) }));
     return true;
   }

@@ -12,25 +12,13 @@
   let observer = null;
 
   /**
-   * 現在のURLに最も長く前方一致する有効なルールを検索します。
-   * @param {Array<{id: string, prefix: string, iconDataUrl: string, enabled: boolean}>} rules
+   * 現在のURLに最も優先度高く一致する有効なルールを検索します。
+   * @param {Array} rules
    * @param {string} url
    * @returns {object|null}
    */
   function findMatchingRule(rules, url) {
-    if (!Array.isArray(rules) || !url) return null;
-    let bestMatch = null;
-    for (const rule of rules) {
-      if (!rule || rule.enabled === false || !rule.prefix || !rule.iconDataUrl) {
-        continue;
-      }
-      if (url.startsWith(rule.prefix)) {
-        if (!bestMatch || rule.prefix.length > bestMatch.prefix.length) {
-          bestMatch = rule;
-        }
-      }
-    }
-    return bestMatch;
+    return globalThis.FaviconMatcher?.findMatchingRule(rules, url) || null;
   }
 
   /**

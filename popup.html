@@ -19,18 +19,20 @@
     <section class="card">
       <h2>新規ルール追加</h2>
       <div class="form-group">
-        <label for="prefixInput">URL プレフィックス（前方一致）</label>
+        <label for="prefixInput">一致ルール（URL プレフィックス / ホスト / ドメイン）</label>
         <div class="input-row">
           <input
-            type="url"
+            type="text"
             id="prefixInput"
             placeholder="https://example.com/app/"
             autocomplete="off"
           />
-          <button type="button" id="useCurrentTabBtn" class="btn btn-secondary" title="現在のタブのURLを入力">
+          <button type="button" id="useCurrentTabBtn" class="btn btn-secondary" title="現在のタブから候補を生成">
             現在のタブ
           </button>
         </div>
+        <div id="suggestChips" class="suggest-chips hidden"></div>
+        <div id="matchPreview" class="match-preview hidden"></div>
       </div>
 
       <div class="form-group">
@@ -58,6 +60,7 @@
       <p id="emptyState" class="empty-state">ルールがまだ登録されていません。</p>
     </section>
   </div>
+  <script src="matcher.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

@@ -7,6 +7,8 @@
 
   const prefixInput = document.getElementById('prefixInput');
   const useCurrentTabBtn = document.getElementById('useCurrentTabBtn');
+  const suggestChips = document.getElementById('suggestChips');
+  const matchPreview = document.getElementById('matchPreview');
   const iconFileInput = document.getElementById('iconFileInput');
   const iconPreview = document.getElementById('iconPreview');
   const addRuleBtn = document.getElementById('addRuleBtn');
@@ -17,6 +19,7 @@
   const statusMessage = document.getElementById('statusMessage');
 
   let selectedIconDataUrl = '';
+  let selectedMatchType = 'path';
 
   /**
    * ステータスメッセージを表示します。
@@ -32,21 +35,83 @@
   }
 
   /**
-   * 現在のアクティブタブのURLを取得して入力欄にセットします。
+   * 入力中のルールに一致するブックマーク件数・サンプルをプレビュー表示します。
+   */
+  async function updateMatchPreview() {
+    const pattern = prefixInput.value.trim();
+    if (!pattern) {
+      matchPreview.classList.add('hidden');
+      matchPreview.textContent = '';
+      return;
+    }
+
+    try {
+      const res = await chrome.runtime.sendMessage({
+        type: 'PREVIEW_MATCH',
+        matchType: selectedMatchType,
+        pattern
+      });
+      if (!res?.ok) return;
+
+      matchPreview.classList.remove('hidden');
+      if (res.count === 0) {
+        matchPreview.textContent = '一致するブックマーク: 0件';
+      } else {
+        const listText = res.samples.map((s) => `・${s}`).join('\n');
+        const more = res.count > res.samples.length ? `\n…他 ${res.count - res.samples.length}件` : '';
+        matchPreview.textContent = `一致するブックマーク: ${res.count}件\n${listText}${more}`;
+        matchPreview.style.whiteSpace = 'pre-line';
+      }
+    } catch {
+      // プレビュー失敗時は非表示
+    }
+  }
+
+  /**
+   * 現在のアクティブタブのURLから候補チップを生成して表示します。
    */
   useCurrentTabBtn.addEventListener('click', async () => {
     try {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
       if (tab?.url && (tab.url.startsWith('http://') || tab.url.startsWith('https://'))) {
-        // クエリやセッションIDを除いたベース部分を提案
-        const urlObj = new URL(tab.url);
-        prefixInput.value = `${urlObj.origin}${urlObj.pathname}`;
+        const suggestions = globalThis.FaviconMatcher?.suggestRules(tab.url) || [];
+        suggestChips.innerHTML = '';
+
+        if (suggestions.length > 0) {
+          suggestions.forEach((item, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `chip${idx === 0 ? ' active' : ''}`;
+            btn.textContent = item.label;
+            btn.title = item.pattern;
+            btn.addEventListener('click', () => {
+              suggestChips.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+              btn.classList.add('active');
+              selectedMatchType = item.matchType;
+              prefixInput.value = item.pattern;
+              updateMatchPreview();
+            });
+            suggestChips.appendChild(btn);
+          });
+          suggestChips.classList.remove('hidden');
+
+          // 初期選択（最も安全なクリーンパス）
+          selectedMatchType = suggestions[0].matchType;
+          prefixInput.value = suggestions[0].pattern;
+          updateMatchPreview();
+        }
       } else {
         showStatus('HTTP/HTTPSのタブを開いた状態で実行してください。', true);
       }
     } catch (err) {
       showStatus(`タブ情報の取得に失敗しました: ${err.message}`, true);
     }
+  });
+
+  prefixInput.addEventListener('input', () => {
+    selectedMatchType = 'path';
+    suggestChips.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+    updateMatchPreview();
   });
 
   /**
@@ -92,10 +157,16 @@
       img.src = rule.iconDataUrl;
       img.alt = 'icon';
 
+      const badge = document.createElement('span');
+      badge.className = 'rule-badge';
+      const mType = rule.matchType || 'path';
+      badge.textContent = mType === 'domain' ? '*.DOMAIN' : mType.toUpperCase();
+
       const span = document.createElement('span');
       span.className = 'rule-prefix';
-      span.textContent = rule.prefix;
-      span.title = rule.prefix;
+      const displayPattern = rule.pattern || rule.prefix || '';
+      span.textContent = displayPattern;
+      span.title = displayPattern;
 
       const actions = document.createElement('div');
       actions.className = 'rule-actions';
@@ -127,6 +198,7 @@
       actions.appendChild(delBtn);
 
       li.appendChild(img);
+      li.appendChild(badge);
       li.appendChild(span);
       li.appendChild(actions);
       ruleList.appendChild(li);
@@ -137,9 +209,13 @@
    * 新規ルールを保存します。
    */
   addRuleBtn.addEventListener('click', async () => {
-    const prefix = prefixInput.value.trim();
-    if (!prefix || (!prefix.startsWith('http://') && !prefix.startsWith('https://'))) {
-      showStatus('有効な http:// または https:// のURLプレフィックスを入力してください。', true);
+    const pattern = prefixInput.value.trim();
+    if (!pattern) {
+      showStatus('一致ルール（URL / ホスト / ドメイン）を入力してください。', true);
+      return;
+    }
+    if (selectedMatchType === 'path' && !pattern.startsWith('http://') && !pattern.startsWith('https://')) {
+      showStatus('パス一致の場合は http:// または https:// から始まるURLを入力してください。', true);
       return;
     }
     if (!selectedIconDataUrl) {
@@ -150,13 +226,17 @@
     const { rules = [] } = await chrome.storage.local.get(['rules']);
     rules.push({
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      prefix,
+      matchType: selectedMatchType,
+      pattern,
       iconDataUrl: selectedIconDataUrl,
       enabled: true
     });
 
     await chrome.storage.local.set({ rules });
     prefixInput.value = '';
+    selectedMatchType = 'path';
+    suggestChips.classList.add('hidden');
+    matchPreview.classList.add('hidden');
     iconFileInput.value = '';
     selectedIconDataUrl = '';
     iconPreview.classList.add('hidden');
