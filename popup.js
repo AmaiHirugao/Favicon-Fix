@@ -160,7 +160,7 @@
       const badge = document.createElement('span');
       badge.className = 'rule-badge';
       const mType = rule.matchType || 'path';
-      badge.textContent = mType === 'domain' ? '*.DOMAIN' : mType.toUpperCase();
+      badge.textContent = mType.toUpperCase();
 
       const span = document.createElement('span');
       span.className = 'rule-prefix';

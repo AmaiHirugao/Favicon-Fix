@@ -108,7 +108,7 @@
     // 4. ルートドメイン一致（共有ドメインは誤爆防止のため除外）
     const rootDomain = extractRootDomain(urlObj.hostname);
     if (!MULTI_SERVICE_DOMAINS.has(rootDomain)) {
-      add('domain', rootDomain, `サブドメイン含む (*.${rootDomain})`);
+      add('domain', rootDomain, `サブドメイン含む (${rootDomain})`);
     }
 
     return suggestions;
