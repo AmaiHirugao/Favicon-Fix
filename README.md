@@ -27,6 +27,8 @@ A Chrome extension (Manifest V3) that automatically tracks and preserves custom 
 
 ## How to Load & Use in Chrome
 
+> **Note:** Publishing to the Chrome Web Store is currently under review. Until it is approved, you can load the extension locally using the steps below.
+
 1. Open `chrome://extensions/` in Chrome.
 2. Enable **Developer mode** in the top-right corner.
 3. Click **Load unpacked** in the top-left corner and select this `Drop` folder (click **Reload (↻)** when updating).
