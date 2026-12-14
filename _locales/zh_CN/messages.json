@@ -1,0 +1,142 @@
+{
+  "extName": {
+    "message": "Favicon Fix"
+  },
+  "extDescription": {
+    "message": "通过 URL 前缀、主机或域名匹配规则，自动跟踪并保持书签自定义图标的 Chrome 扩展程序。"
+  },
+  "subtitle": {
+    "message": "通过 URL 匹配自动保持书签图标"
+  },
+  "addRuleHeading": {
+    "message": "添加新规则"
+  },
+  "ruleInputLabel": {
+    "message": "匹配规则（URL 前缀 / 主机 / 域名）"
+  },
+  "ruleInputPlaceholder": {
+    "message": "https://example.com/app/"
+  },
+  "currentTabBtn": {
+    "message": "当前标签页"
+  },
+  "currentTabBtnTitle": {
+    "message": "从当前标签页生成规则建议"
+  },
+  "iconFileLabel": {
+    "message": "自定义图标图片（PNG / ICO / SVG）"
+  },
+  "addRuleBtn": {
+    "message": "添加规则"
+  },
+  "savedRulesHeading": {
+    "message": "已保存规则"
+  },
+  "applyAllBtn": {
+    "message": "立即应用"
+  },
+  "applyingBtn": {
+    "message": "应用中..."
+  },
+  "emptyState": {
+    "message": "尚未注册任何规则。"
+  },
+  "deleteBtn": {
+    "message": "删除"
+  },
+  "toggleTitle": {
+    "message": "启用 / 禁用"
+  },
+  "suggestPath": {
+    "message": "此路径以下"
+  },
+  "suggestParent": {
+    "message": "上级目录以下"
+  },
+  "suggestHost": {
+    "message": "整个主机"
+  },
+  "suggestDomain": {
+    "message": "包含子域名 ($DOMAIN$)",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewZero": {
+    "message": "匹配的书签: 0个"
+  },
+  "previewCount": {
+    "message": "匹配的书签: $COUNT$个",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewMore": {
+    "message": "...其余 $COUNT$个",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "errHttpTab": {
+    "message": "请先打开 HTTP/HTTPS 标签页。"
+  },
+  "errTabFetch": {
+    "message": "获取标签页信息失败: $MSG$",
+    "placeholders": {
+      "msg": {
+        "content": "$1"
+      }
+    }
+  },
+  "errEmptyPattern": {
+    "message": "请输入匹配规则（URL / 主机 / 域名）。"
+  },
+  "errInvalidUrl": {
+    "message": "路径匹配请输入以 http:// 或 https:// 开头的 URL。"
+  },
+  "errNoIcon": {
+    "message": "请选择自定义图标图片。"
+  },
+  "statusRuleAdded": {
+    "message": "规则已添加。点击“立即应用”即可更新匹配的书签。"
+  },
+  "statusApplying": {
+    "message": "正在更新匹配书签的图标..."
+  },
+  "statusApplyDone": {
+    "message": "完成: 已检查 $CHECKED$ 个匹配书签，更新了 $REFRESHED$ 个。",
+    "placeholders": {
+      "checked": {
+        "content": "$1"
+      },
+      "refreshed": {
+        "content": "$2"
+      }
+    }
+  },
+  "errApplyFailed": {
+    "message": "更新失败: $MSG$",
+    "placeholders": {
+      "msg": {
+        "content": "$1"
+      }
+    }
+  },
+  "errComm": {
+    "message": "通信错误: $MSG$",
+    "placeholders": {
+      "msg": {
+        "content": "$1"
+      }
+    }
+  },
+  "unknownError": {
+    "message": "未知错误"
+  }
+}

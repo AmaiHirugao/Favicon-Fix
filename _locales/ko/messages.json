@@ -1,0 +1,142 @@
+{
+  "extName": {
+    "message": "Favicon Fix"
+  },
+  "extDescription": {
+    "message": "URL 접두사, 호스트 또는 도메인 일치 규칙을 사용하여 북마크 파비콘을 자동으로 추적하고 유지하는 Chrome 확장 프로그램입니다."
+  },
+  "subtitle": {
+    "message": "URL 일치 규칙으로 북마크 파비콘 자동 유지"
+  },
+  "addRuleHeading": {
+    "message": "새 규칙 추가"
+  },
+  "ruleInputLabel": {
+    "message": "일치 규칙 (URL 접두사 / 호스트 / 도메인)"
+  },
+  "ruleInputPlaceholder": {
+    "message": "https://example.com/app/"
+  },
+  "currentTabBtn": {
+    "message": "현재 탭"
+  },
+  "currentTabBtnTitle": {
+    "message": "현재 탭에서 규칙 후보 생성"
+  },
+  "iconFileLabel": {
+    "message": "사용자 지정 아이콘 이미지 (PNG / ICO / SVG)"
+  },
+  "addRuleBtn": {
+    "message": "규칙 추가"
+  },
+  "savedRulesHeading": {
+    "message": "저장된 규칙"
+  },
+  "applyAllBtn": {
+    "message": "지금 적용"
+  },
+  "applyingBtn": {
+    "message": "적용 중..."
+  },
+  "emptyState": {
+    "message": "아직 등록된 규칙이 없습니다."
+  },
+  "deleteBtn": {
+    "message": "삭제"
+  },
+  "toggleTitle": {
+    "message": "사용 / 사용 안 함"
+  },
+  "suggestPath": {
+    "message": "이 경로 이하"
+  },
+  "suggestParent": {
+    "message": "상위 폴더 이하"
+  },
+  "suggestHost": {
+    "message": "이 호스트 전체"
+  },
+  "suggestDomain": {
+    "message": "하위 도메인 포함 ($DOMAIN$)",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewZero": {
+    "message": "일치하는 북마크: 0개"
+  },
+  "previewCount": {
+    "message": "일치하는 북마크: $COUNT$개",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewMore": {
+    "message": "...외 $COUNT$개",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "errHttpTab": {
+    "message": "HTTP/HTTPS 탭을 연 상태에서 실행해 주세요."
+  },
+  "errTabFetch": {
+    "message": "탭 정보를 가져오지 못했습니다: $MSG$",
+    "placeholders": {
+      "msg": {
+        "content": "$1"
+      }
+    }
+  },
+  "errEmptyPattern": {
+    "message": "일치 규칙(URL / 호스트 / 도메인)을 입력해 주세요."
+  },
+  "errInvalidUrl": {
+    "message": "경로 일치의 경우 http:// 또는 https://로 시작하는 URL을 입력해 주세요."
+  },
+  "errNoIcon": {
+    "message": "사용자 지정 아이콘 이미지를 선택해 주세요."
+  },
+  "statusRuleAdded": {
+    "message": "규칙이 추가되었습니다. \"지금 적용\"을 눌러 북마크에 반영할 수 있습니다."
+  },
+  "statusApplying": {
+    "message": "일치하는 북마크의 파비콘을 업데이트하는 중..."
+  },
+  "statusApplyDone": {
+    "message": "완료: 일치하는 북마크 $CHECKED$개를 확인하고 $REFRESHED$개를 업데이트했습니다.",
+    "placeholders": {
+      "checked": {
+        "content": "$1"
+      },
+      "refreshed": {
+        "content": "$2"
+      }
+    }
+  },
+  "errApplyFailed": {
+    "message": "업데이트 실패: $MSG$",
+    "placeholders": {
+      "msg": {
+        "content": "$1"
+      }
+    }
+  },
+  "errComm": {
+    "message": "통신 오류: $MSG$",
+    "placeholders": {
+      "msg": {
+        "content": "$1"
+      }
+    }
+  },
+  "unknownError": {
+    "message": "알 수 없는 오류"
+  }
+}

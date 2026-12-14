@@ -1,0 +1,142 @@
+{
+  "extName": {
+    "message": "Favicon Fix"
+  },
+  "extDescription": {
+    "message": "透過 URL 前綴、主機或網域比對規則，自動追蹤並維持書籤自訂圖示的 Chrome 擴充功能。"
+  },
+  "subtitle": {
+    "message": "透過 URL 比對自動維持書籤圖示"
+  },
+  "addRuleHeading": {
+    "message": "新增規則"
+  },
+  "ruleInputLabel": {
+    "message": "比對規則（URL 前綴 / 主機 / 網域）"
+  },
+  "ruleInputPlaceholder": {
+    "message": "https://example.com/app/"
+  },
+  "currentTabBtn": {
+    "message": "目前分頁"
+  },
+  "currentTabBtnTitle": {
+    "message": "從目前分頁產生規則建議"
+  },
+  "iconFileLabel": {
+    "message": "自訂圖示圖片（PNG / ICO / SVG）"
+  },
+  "addRuleBtn": {
+    "message": "新增規則"
+  },
+  "savedRulesHeading": {
+    "message": "已儲存規則"
+  },
+  "applyAllBtn": {
+    "message": "立即套用"
+  },
+  "applyingBtn": {
+    "message": "套用中..."
+  },
+  "emptyState": {
+    "message": "尚未登錄任何規則。"
+  },
+  "deleteBtn": {
+    "message": "刪除"
+  },
+  "toggleTitle": {
+    "message": "啟用 / 停用"
+  },
+  "suggestPath": {
+    "message": "此路徑以下"
+  },
+  "suggestParent": {
+    "message": "上層目錄以下"
+  },
+  "suggestHost": {
+    "message": "整個主機"
+  },
+  "suggestDomain": {
+    "message": "包含子網域 ($DOMAIN$)",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewZero": {
+    "message": "符合的書籤: 0個"
+  },
+  "previewCount": {
+    "message": "符合的書籤: $COUNT$個",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewMore": {
+    "message": "...其餘 $COUNT$個",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "errHttpTab": {
+    "message": "請先開啟 HTTP/HTTPS 分頁。"
+  },
+  "errTabFetch": {
+    "message": "取得分頁資訊失敗: $MSG$",
+    "placeholders": {
+      "msg": {
+        "content": "$1"
+      }
+    }
+  },
+  "errEmptyPattern": {
+    "message": "請輸入比對規則（URL / 主機 / 網域）。"
+  },
+  "errInvalidUrl": {
+    "message": "路徑比對請輸入以 http:// 或 https:// 開頭的 URL。"
+  },
+  "errNoIcon": {
+    "message": "請選擇自訂圖示圖片。"
+  },
+  "statusRuleAdded": {
+    "message": "已新增規則。點擊「立即套用」即可更新符合的書籤。"
+  },
+  "statusApplying": {
+    "message": "正在更新符合書籤的圖示..."
+  },
+  "statusApplyDone": {
+    "message": "完成: 已檢查 $CHECKED$ 個符合的書籤，更新了 $REFRESHED$ 個。",
+    "placeholders": {
+      "checked": {
+        "content": "$1"
+      },
+      "refreshed": {
+        "content": "$2"
+      }
+    }
+  },
+  "errApplyFailed": {
+    "message": "更新失敗: $MSG$",
+    "placeholders": {
+      "msg": {
+        "content": "$1"
+      }
+    }
+  },
+  "errComm": {
+    "message": "通訊錯誤: $MSG$",
+    "placeholders": {
+      "msg": {
+        "content": "$1"
+      }
+    }
+  },
+  "unknownError": {
+    "message": "未知錯誤"
+  }
+}
