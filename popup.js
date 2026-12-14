@@ -21,10 +21,11 @@
   let selectedIconDataUrl = '';
   let selectedMatchType = 'path';
 
-  const t = (key, subs) => chrome?.i18n?.getMessage(key, subs) || key;
+  const t = (key, subs) => chrome?.i18n?.getMessage(key, subs) || '';
 
   /**
    * HTML内の data-i18n 属性にロケール文字列を適用します。
+   * 取得できない場合はHTMLの元のテキストを維持します。
    */
   function applyI18n() {
     document.querySelectorAll('[data-i18n]').forEach((el) => {
