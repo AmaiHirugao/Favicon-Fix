@@ -13,21 +13,22 @@
         <img src="icons/icon48.png" alt="Favicon-Fix" class="logo" />
         <h1>Favicon-Fix</h1>
       </div>
-      <p class="subtitle">URL前方一致でブックマークのFaviconを自動維持</p>
+      <p class="subtitle" data-i18n="subtitle">URL前方一致でブックマークのFaviconを自動維持</p>
     </header>
 
     <section class="card">
-      <h2>新規ルール追加</h2>
+      <h2 data-i18n="addRuleHeading">新規ルール追加</h2>
       <div class="form-group">
-        <label for="prefixInput">一致ルール（URL プレフィックス / ホスト / ドメイン）</label>
+        <label for="prefixInput" data-i18n="ruleInputLabel">一致ルール（URL プレフィックス / ホスト / ドメイン）</label>
         <div class="input-row">
           <input
             type="text"
             id="prefixInput"
             placeholder="https://example.com/app/"
+            data-i18n-placeholder="ruleInputPlaceholder"
             autocomplete="off"
           />
-          <button type="button" id="useCurrentTabBtn" class="btn btn-secondary" title="現在のタブから候補を生成">
+          <button type="button" id="useCurrentTabBtn" class="btn btn-secondary" data-i18n="currentTabBtn" data-i18n-title="currentTabBtnTitle" title="現在のタブから候補を生成">
             現在のタブ
           </button>
         </div>
@@ -36,28 +37,28 @@
       </div>
 
       <div class="form-group">
-        <label for="iconFileInput">カスタムアイコン画像（PNG / ICO / SVG）</label>
+        <label for="iconFileInput" data-i18n="iconFileLabel">カスタムアイコン画像（PNG / ICO / SVG）</label>
         <div class="file-row">
           <input type="file" id="iconFileInput" accept="image/png,image/x-icon,image/svg+xml,image/jpeg,image/webp" />
-          <img id="iconPreview" class="icon-preview hidden" alt="プレビュー" />
+          <img id="iconPreview" class="icon-preview hidden" alt="preview" />
         </div>
       </div>
 
-      <button type="button" id="addRuleBtn" class="btn btn-primary btn-full">
+      <button type="button" id="addRuleBtn" class="btn btn-primary btn-full" data-i18n="addRuleBtn">
         ルールを追加
       </button>
     </section>
 
     <section class="card">
       <div class="section-header">
-        <h2>登録済みルール (<span id="ruleCount">0</span>)</h2>
-        <button type="button" id="applyAllBtn" class="btn btn-accent">
+        <h2><span data-i18n="savedRulesHeading">登録済みルール</span> (<span id="ruleCount">0</span>)</h2>
+        <button type="button" id="applyAllBtn" class="btn btn-accent" data-i18n="applyAllBtn">
           今すぐ適用
         </button>
       </div>
       <div id="statusMessage" class="status-message hidden"></div>
       <ul id="ruleList" class="rule-list"></ul>
-      <p id="emptyState" class="empty-state">ルールがまだ登録されていません。</p>
+      <p id="emptyState" class="empty-state" data-i18n="emptyState">ルールがまだ登録されていません。</p>
     </section>
   </div>
   <script src="matcher.js"></script>

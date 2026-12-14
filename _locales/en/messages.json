@@ -1,0 +1,142 @@
+{
+  "extName": {
+    "message": "Favicon Fix"
+  },
+  "extDescription": {
+    "message": "Automatically tracks and preserves custom bookmark favicons using URL prefix, host, or domain matching rules."
+  },
+  "subtitle": {
+    "message": "Auto-preserve bookmark favicons by URL matching"
+  },
+  "addRuleHeading": {
+    "message": "Add New Rule"
+  },
+  "ruleInputLabel": {
+    "message": "Match Rule (URL Prefix / Host / Domain)"
+  },
+  "ruleInputPlaceholder": {
+    "message": "https://example.com/app/"
+  },
+  "currentTabBtn": {
+    "message": "Current Tab"
+  },
+  "currentTabBtnTitle": {
+    "message": "Generate rule suggestions from the current tab"
+  },
+  "iconFileLabel": {
+    "message": "Custom Icon Image (PNG / ICO / SVG)"
+  },
+  "addRuleBtn": {
+    "message": "Add Rule"
+  },
+  "savedRulesHeading": {
+    "message": "Saved Rules"
+  },
+  "applyAllBtn": {
+    "message": "Apply Now"
+  },
+  "applyingBtn": {
+    "message": "Applying..."
+  },
+  "emptyState": {
+    "message": "No rules registered yet."
+  },
+  "deleteBtn": {
+    "message": "Delete"
+  },
+  "toggleTitle": {
+    "message": "Enable / Disable"
+  },
+  "suggestPath": {
+    "message": "This path"
+  },
+  "suggestParent": {
+    "message": "Parent folder"
+  },
+  "suggestHost": {
+    "message": "This host"
+  },
+  "suggestDomain": {
+    "message": "Include subdomains ($DOMAIN$)",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewZero": {
+    "message": "Matching bookmarks: 0"
+  },
+  "previewCount": {
+    "message": "Matching bookmarks: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewMore": {
+    "message": "...and $COUNT$ more",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "errHttpTab": {
+    "message": "Please open an HTTP/HTTPS tab first."
+  },
+  "errTabFetch": {
+    "message": "Failed to get tab info: $MSG$",
+    "placeholders": {
+      "msg": {
+        "content": "$1"
+      }
+    }
+  },
+  "errEmptyPattern": {
+    "message": "Please enter a match rule (URL / Host / Domain)."
+  },
+  "errInvalidUrl": {
+    "message": "For path matching, please enter a URL starting with http:// or https://."
+  },
+  "errNoIcon": {
+    "message": "Please select a custom icon image."
+  },
+  "statusRuleAdded": {
+    "message": "Rule added. Click \"Apply Now\" to update matching bookmarks."
+  },
+  "statusApplying": {
+    "message": "Updating favicons for matching bookmarks..."
+  },
+  "statusApplyDone": {
+    "message": "Done: Checked $CHECKED$ matching bookmark(s), updated $REFRESHED$.",
+    "placeholders": {
+      "checked": {
+        "content": "$1"
+      },
+      "refreshed": {
+        "content": "$2"
+      }
+    }
+  },
+  "errApplyFailed": {
+    "message": "Update failed: $MSG$",
+    "placeholders": {
+      "msg": {
+        "content": "$1"
+      }
+    }
+  },
+  "errComm": {
+    "message": "Communication error: $MSG$",
+    "placeholders": {
+      "msg": {
+        "content": "$1"
+      }
+    }
+  },
+  "unknownError": {
+    "message": "Unknown error"
+  }
+}

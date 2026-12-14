@@ -92,23 +92,25 @@
     const cleanPath = cleanPathname(urlObj.pathname);
     const fullCleanPath = `${urlObj.origin}${cleanPath}`;
 
+    const t = (key, subs) => chrome?.i18n?.getMessage(key, subs) || key;
+
     // 1. クリーンなパス前方一致（最も安全）
-    add('path', fullCleanPath, 'このパス以下');
+    add('path', fullCleanPath, t('suggestPath'));
 
     // 2. 親ディレクトリ
     const segments = cleanPath.split('/').filter(Boolean);
     if (segments.length >= 2) {
       const parentPath = `${urlObj.origin}/${segments.slice(0, -1).join('/')}/`;
-      add('path', parentPath, '親ディレクトリ以下');
+      add('path', parentPath, t('suggestParent'));
     }
 
     // 3. ホスト一致（サブドメイン固定）
-    add('host', urlObj.hostname.toLowerCase(), 'このホスト全体');
+    add('host', urlObj.hostname.toLowerCase(), t('suggestHost'));
 
     // 4. ルートドメイン一致（共有ドメインは誤爆防止のため除外）
     const rootDomain = extractRootDomain(urlObj.hostname);
     if (!MULTI_SERVICE_DOMAINS.has(rootDomain)) {
-      add('domain', rootDomain, `サブドメイン含む (${rootDomain})`);
+      add('domain', rootDomain, t('suggestDomain', [rootDomain]));
     }
 
     return suggestions;

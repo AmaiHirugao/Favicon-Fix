@@ -1,0 +1,142 @@
+{
+  "extName": {
+    "message": "Favicon Fix"
+  },
+  "extDescription": {
+    "message": "URLの前方一致・ホスト一致・ドメイン一致ルールでブックマークのFaviconを自動追従・維持するChrome拡張機能"
+  },
+  "subtitle": {
+    "message": "URL前方一致でブックマークのFaviconを自動維持"
+  },
+  "addRuleHeading": {
+    "message": "新規ルール追加"
+  },
+  "ruleInputLabel": {
+    "message": "一致ルール（URL プレフィックス / ホスト / ドメイン）"
+  },
+  "ruleInputPlaceholder": {
+    "message": "https://example.com/app/"
+  },
+  "currentTabBtn": {
+    "message": "現在のタブ"
+  },
+  "currentTabBtnTitle": {
+    "message": "現在のタブから候補を生成"
+  },
+  "iconFileLabel": {
+    "message": "カスタムアイコン画像（PNG / ICO / SVG）"
+  },
+  "addRuleBtn": {
+    "message": "ルールを追加"
+  },
+  "savedRulesHeading": {
+    "message": "登録済みルール"
+  },
+  "applyAllBtn": {
+    "message": "今すぐ適用"
+  },
+  "applyingBtn": {
+    "message": "適用中..."
+  },
+  "emptyState": {
+    "message": "ルールがまだ登録されていません。"
+  },
+  "deleteBtn": {
+    "message": "削除"
+  },
+  "toggleTitle": {
+    "message": "有効/無効"
+  },
+  "suggestPath": {
+    "message": "このパス以下"
+  },
+  "suggestParent": {
+    "message": "親ディレクトリ以下"
+  },
+  "suggestHost": {
+    "message": "このホスト全体"
+  },
+  "suggestDomain": {
+    "message": "サブドメイン含む ($DOMAIN$)",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewZero": {
+    "message": "一致するブックマーク: 0件"
+  },
+  "previewCount": {
+    "message": "一致するブックマーク: $COUNT$件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewMore": {
+    "message": "…他 $COUNT$件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "errHttpTab": {
+    "message": "HTTP/HTTPSのタブを開いた状態で実行してください。"
+  },
+  "errTabFetch": {
+    "message": "タブ情報の取得に失敗しました: $MSG$",
+    "placeholders": {
+      "msg": {
+        "content": "$1"
+      }
+    }
+  },
+  "errEmptyPattern": {
+    "message": "一致ルール（URL / ホスト / ドメイン）を入力してください。"
+  },
+  "errInvalidUrl": {
+    "message": "パス一致の場合は http:// または https:// から始まるURLを入力してください。"
+  },
+  "errNoIcon": {
+    "message": "カスタムアイコン画像を選択してください。"
+  },
+  "statusRuleAdded": {
+    "message": "ルールを追加しました。「今すぐ適用」でブックマークに反映できます。"
+  },
+  "statusApplying": {
+    "message": "一致するブックマークのFaviconを更新しています..."
+  },
+  "statusApplyDone": {
+    "message": "完了: $CHECKED$件の一致ブックマークを確認し、$REFRESHED$件を更新しました。",
+    "placeholders": {
+      "checked": {
+        "content": "$1"
+      },
+      "refreshed": {
+        "content": "$2"
+      }
+    }
+  },
+  "errApplyFailed": {
+    "message": "更新に失敗しました: $MSG$",
+    "placeholders": {
+      "msg": {
+        "content": "$1"
+      }
+    }
+  },
+  "errComm": {
+    "message": "通信エラー: $MSG$",
+    "placeholders": {
+      "msg": {
+        "content": "$1"
+      }
+    }
+  },
+  "unknownError": {
+    "message": "不明なエラー"
+  }
+}

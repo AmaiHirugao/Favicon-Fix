@@ -21,6 +21,26 @@
   let selectedIconDataUrl = '';
   let selectedMatchType = 'path';
 
+  const t = (key, subs) => chrome?.i18n?.getMessage(key, subs) || key;
+
+  /**
+   * HTML内の data-i18n 属性にロケール文字列を適用します。
+   */
+  function applyI18n() {
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const msg = t(el.getAttribute('data-i18n'));
+      if (msg) el.textContent = msg;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const msg = t(el.getAttribute('data-i18n-placeholder'));
+      if (msg) el.placeholder = msg;
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+      const msg = t(el.getAttribute('data-i18n-title'));
+      if (msg) el.title = msg;
+    });
+  }
+
   /**
    * ステータスメッセージを表示します。
    * @param {string} text
@@ -55,11 +75,11 @@
 
       matchPreview.classList.remove('hidden');
       if (res.count === 0) {
-        matchPreview.textContent = '一致するブックマーク: 0件';
+        matchPreview.textContent = t('previewZero');
       } else {
         const listText = res.samples.map((s) => `・${s}`).join('\n');
-        const more = res.count > res.samples.length ? `\n…他 ${res.count - res.samples.length}件` : '';
-        matchPreview.textContent = `一致するブックマーク: ${res.count}件\n${listText}${more}`;
+        const more = res.count > res.samples.length ? `\n${t('previewMore', [String(res.count - res.samples.length)])}` : '';
+        matchPreview.textContent = `${t('previewCount', [String(res.count)])}\n${listText}${more}`;
         matchPreview.style.whiteSpace = 'pre-line';
       }
     } catch {
@@ -101,10 +121,10 @@
           updateMatchPreview();
         }
       } else {
-        showStatus('HTTP/HTTPSのタブを開いた状態で実行してください。', true);
+        showStatus(t('errHttpTab'), true);
       }
     } catch (err) {
-      showStatus(`タブ情報の取得に失敗しました: ${err.message}`, true);
+      showStatus(t('errTabFetch', [err.message]), true);
     }
   });
 
@@ -174,7 +194,7 @@
       const toggle = document.createElement('input');
       toggle.type = 'checkbox';
       toggle.checked = rule.enabled !== false;
-      toggle.title = '有効/無効';
+      toggle.title = t('toggleTitle');
       toggle.addEventListener('change', async () => {
         const { rules: latest = [] } = await chrome.storage.local.get(['rules']);
         const target = latest.find((r) => r.id === rule.id);
@@ -186,7 +206,7 @@
 
       const delBtn = document.createElement('button');
       delBtn.className = 'btn-delete';
-      delBtn.textContent = '削除';
+      delBtn.textContent = t('deleteBtn');
       delBtn.addEventListener('click', async () => {
         const { rules: latest = [] } = await chrome.storage.local.get(['rules']);
         const filtered = latest.filter((r) => r.id !== rule.id);
@@ -211,15 +231,15 @@
   addRuleBtn.addEventListener('click', async () => {
     const pattern = prefixInput.value.trim();
     if (!pattern) {
-      showStatus('一致ルール（URL / ホスト / ドメイン）を入力してください。', true);
+      showStatus(t('errEmptyPattern'), true);
       return;
     }
     if (selectedMatchType === 'path' && !pattern.startsWith('http://') && !pattern.startsWith('https://')) {
-      showStatus('パス一致の場合は http:// または https:// から始まるURLを入力してください。', true);
+      showStatus(t('errInvalidUrl'), true);
       return;
     }
     if (!selectedIconDataUrl) {
-      showStatus('カスタムアイコン画像を選択してください。', true);
+      showStatus(t('errNoIcon'), true);
       return;
     }
 
@@ -240,7 +260,7 @@
     iconFileInput.value = '';
     selectedIconDataUrl = '';
     iconPreview.classList.add('hidden');
-    showStatus('ルールを追加しました。「今すぐ適用」でブックマークに反映できます。');
+    showStatus(t('statusRuleAdded'));
     loadRules();
   });
 
@@ -249,24 +269,25 @@
    */
   applyAllBtn.addEventListener('click', async () => {
     applyAllBtn.disabled = true;
-    applyAllBtn.textContent = '適用中...';
-    showStatus('一致するブックマークのFaviconを更新しています...');
+    applyAllBtn.textContent = t('applyingBtn');
+    showStatus(t('statusApplying'));
 
     try {
       const response = await chrome.runtime.sendMessage({ type: 'APPLY_ALL' });
       if (response?.ok) {
-        showStatus(`完了: ${response.checked}件の一致ブックマークを確認し、${response.refreshed}件を更新しました。`);
+        showStatus(t('statusApplyDone', [String(response.checked), String(response.refreshed)]));
       } else {
-        showStatus(`更新に失敗しました: ${response?.error || '不明なエラー'}`, true);
+        showStatus(t('errApplyFailed', [response?.error || t('unknownError')]), true);
       }
     } catch (err) {
-      showStatus(`通信エラー: ${err.message}`, true);
+      showStatus(t('errComm', [err.message]), true);
     } finally {
       applyAllBtn.disabled = false;
-      applyAllBtn.textContent = '今すぐ適用';
+      applyAllBtn.textContent = t('applyAllBtn');
     }
   });
 
   // 初期表示
+  applyI18n();
   loadRules();
 })();
