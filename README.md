@@ -1,10 +1,10 @@
 <div align="center">
 
 # Favicon Fix (v2.0.0)
-</div>
 
 A Chrome extension (Manifest V3) that automatically tracks and preserves custom bookmark favicons using URL prefix, host, or domain matching rules, even when URLs contain dynamic parameters or session IDs.
 
+</div>
 
 ## Key Features
 
